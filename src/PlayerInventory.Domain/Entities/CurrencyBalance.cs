@@ -7,7 +7,7 @@ public class CurrencyBalance
     public Guid PlayerId { get; set; }
     public Guid CurrencyId { get; set; }
     public int Amount { get; private set; }
-    public byte[] RowVersion { get; set; }
+    public byte[] RowVersion { get; private set; } = [];
     
     public void Credit(int amount)
     {
