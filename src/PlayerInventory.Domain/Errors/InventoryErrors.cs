@@ -10,6 +10,6 @@ public static class InventoryErrors
         new(ErrorType.Conflict, "INVENTORY_MAX_QUANTITY_EXCEEDED", $"Quantity cannot exceed {max}.");
 
     public static DomainException InsufficientQuantity(int available, int requested) =>
-        new(ErrorType.Conflict, "INVENTORY>_INSUFFICIENT_QUANTITY",
+        new(ErrorType.Conflict, "INVENTORY_INSUFFICIENT_QUANTITY",
             $"Requested {requested}, but only {available} available.");
 }
