@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PlayerInventory.Api/PlayerInventory.Api.csproj" Id="10dafbc6-f161-439a-ac84-3d69fb7e9160" />
+    <Project Path="src/PlayerInventory.Application/PlayerInventory.Application.csproj" />
+    <Project Path="src/PlayerInventory.Domain/PlayerInventory.Domain.csproj" />
+    <Project Path="src/PlayerInventory.Infrastructure/PlayerInventory.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PlayerInventory.UnitTests/PlayerInventory.UnitTests.csproj" />
+  </Folder>
+</Solution>
