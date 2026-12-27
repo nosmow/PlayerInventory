@@ -1,6 +1,9 @@
-﻿namespace PlayerInventory.Domain.Exceptions;
+﻿using PlayerInventory.Domain.Enums;
 
-public abstract class DomainException(string code, string message) : Exception(message)
+namespace PlayerInventory.Domain.Exceptions;
+
+public sealed class DomainException(ErrorType type, string code, string message) : Exception(message)
 {
+    public ErrorType ErrorType { get; } = type;
     public string Code { get; } = code;
 }
