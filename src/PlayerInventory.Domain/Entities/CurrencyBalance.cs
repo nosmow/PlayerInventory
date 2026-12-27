@@ -11,7 +11,7 @@ public class CurrencyBalance
     
     public void Credit(int amount)
     {
-        if (amount < 0)
+        if (amount <= 0)
             throw CurrencyErrors.InvalidAmount(amount);
         
         if (amount > int.MaxValue - Amount)
@@ -22,7 +22,7 @@ public class CurrencyBalance
 
     public void Debit(int amount)
     {
-        if (amount < 0)
+        if (amount <= 0)
             throw CurrencyErrors.InvalidAmount(amount);
 
         if (amount > Amount)
