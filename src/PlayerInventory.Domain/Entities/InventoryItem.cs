@@ -6,8 +6,8 @@ public class InventoryItem
 {
     public Guid PlayerId { get; set; }
     public Guid ItemDefinitionId { get; set; }
-    public int Quantity { get; set; }
-    public byte[] RowVersion { get; set; }
+    public int Quantity { get; private set; }
+    public byte[] RowVersion { get; private set; } = [];
 
     public void Add(int amount, int maxQuantity)
     {
