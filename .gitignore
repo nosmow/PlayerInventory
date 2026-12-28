@@ -1,7 +1,7 @@
-# Documentación local
+# Local documentation
 /docs/
 
-# Compilación
+# Build output
 [Bb]in/
 [Oo]bj/
 [Oo]ut/
@@ -43,7 +43,7 @@ _ReSharper*/
 !**/[Pp]ackages/build/
 project.lock.json
 
-# Tests y cobertura
+# Tests and coverage
 [Tt]est[Rr]esult*/
 *.trx
 *.coverage
@@ -53,14 +53,14 @@ coverage*.xml
 coverage*.info
 BenchmarkDotNet.Artifacts/
 
-# Publicación
+# Publish output
 [Pp]ublish/
 *.[Pp]ublish.xml
 *.pubxml
 *.pubxml.user
 *.azurePubxml
 
-# Secretos y configuración local
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
@@ -68,7 +68,7 @@ appsettings.Local.json
 appsettings.*.Local.json
 *.pfx
 
-# Bases de datos locales
+# Local databases
 *.mdf
 *.ldf
 *.ndf
@@ -78,17 +78,17 @@ appsettings.*.Local.json
 *.sqlite
 *.sqlite3
 
-# Logs y temporales
+# Logs and temporary files
 [Ll]og/
 [Ll]ogs/
 *.log
 *.tmp
 *~
 
-# Frontend (si aplica)
+# Frontend (if applicable)
 node_modules/
 
-# Sistema operativo
+# Operating system
 .DS_Store
 Thumbs.db
 [Dd]esktop.ini

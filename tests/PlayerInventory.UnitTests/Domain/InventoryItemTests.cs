@@ -48,8 +48,8 @@ public class InventoryItemTests
 
     [Theory]
     [InlineData(6, MaxQuantity)]
-    [InlineData(int.MaxValue, MaxQuantity)] // No debe desbordar.
-    [InlineData(1, 3)] // El máximo se redujo por debajo de la cantidad actual.
+    [InlineData(int.MaxValue, MaxQuantity)] // Must not overflow.
+    [InlineData(1, 3)] // Max was lowered below the current quantity.
     public void Add_BeyondMax_ThrowsAndKeepsQuantity(int amount, int maxQuantity)
     {
         var item = CreateItem(5);
