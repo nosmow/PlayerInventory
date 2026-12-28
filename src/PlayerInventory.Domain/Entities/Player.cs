@@ -1,11 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
-using PlayerInventory.Domain.Enums;
+﻿using PlayerInventory.Domain.Enums;
 
 namespace PlayerInventory.Domain.Entities;
 
 public class Player : BaseEntity
 {
-    public string? Username { get; set; }
-    public string? PasswordHash { get; set; }
+    public required string Username { get; set; }
+    public required string PasswordHash { get; set; }
     public PlayerRole Role { get; set; }
 }
