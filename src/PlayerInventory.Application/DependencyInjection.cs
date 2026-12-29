@@ -10,6 +10,7 @@ public static class DependencyInjection
         services.AddScoped<AuthService>();
         services.AddScoped<ItemService>();
         services.AddScoped<CurrencyService>();
+        services.AddScoped<InventoryService>();
         
         return services;
     }
