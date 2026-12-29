@@ -1,6 +1,44 @@
-@PlayerInventory.Api_HostAddress = http://localhost:5155
+# Main flow only. See /scalar for all endpoints.
+# Fill these in from the responses. Do not commit real passwords or tokens.
+@baseUrl = http://localhost:5155/api/v1
+@playerToken = player-access-token
+@adminToken = admin-access-token
+@playerId = 00000000-0000-0000-0000-000000000000
+@itemId = 00000000-0000-0000-0000-000000000000
 
-GET {{PlayerInventory.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register a player
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
 
-###
+{ "username": "ana", "password": "player-password" }
+
+### Log in (repeat with the admin user)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "username": "ana", "password": "player-password" }
+
+### Create an item (admin)
+POST {{baseUrl}}/items
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "code": "potion_hp", "name": "Potion", "rarity": "Common", "maxQuantity": 99 }
+
+### Grant an item (admin)
+POST {{baseUrl}}/players/{{playerId}}/inventory/items/{{itemId}}/grant
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "quantity": 5 }
+
+### Consume an item
+POST {{baseUrl}}/me/inventory/items/{{itemId}}/consume
+Authorization: Bearer {{playerToken}}
+Content-Type: application/json
+
+{ "quantity": 2 }
+
+### Get my inventory
+GET {{baseUrl}}/me/inventory
+Authorization: Bearer {{playerToken}}
