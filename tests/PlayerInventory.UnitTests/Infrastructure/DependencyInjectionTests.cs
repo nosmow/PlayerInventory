@@ -32,13 +32,15 @@ public class DependencyInjectionTests
     }
 
     [Fact]
-    public async Task ValidConfiguration_ResolvesAuthServices()
+    public async Task ValidConfiguration_ResolvesApplicationServices()
     {
         await using var provider = CreateProvider(new string('k', 32));
         await using var scope = provider.CreateAsyncScope();
 
         // Resolving them also resolves every repository and security dependency.
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<AuthService>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<ItemService>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<CurrencyService>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<DevelopmentSeeder>());
     }
 
