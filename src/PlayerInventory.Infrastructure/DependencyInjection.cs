@@ -20,6 +20,7 @@ public static class DependencyInjection
         services.AddScoped<DevelopmentSeeder>();
         services.AddScoped<IItemDefinitionRepository, ItemDefinitionRepository>();
         services.AddScoped<ICurrencyRepository, CurrencyRepository>();
+        services.AddScoped<IInventoryRepository, InventoryRepository>();
         
         services.AddOptions<JwtOptions>()
             .Bind(config.GetSection(JwtOptions.SectionName))

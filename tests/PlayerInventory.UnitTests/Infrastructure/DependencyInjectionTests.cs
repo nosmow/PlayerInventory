@@ -41,6 +41,7 @@ public class DependencyInjectionTests
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<AuthService>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<ItemService>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<CurrencyService>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<InventoryService>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<DevelopmentSeeder>());
     }
 
