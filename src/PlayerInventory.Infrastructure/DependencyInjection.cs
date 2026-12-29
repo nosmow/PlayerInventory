@@ -18,7 +18,9 @@ public static class DependencyInjection
         services.AddScoped<IPlayerRepository, PlayerRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<DevelopmentSeeder>();
-
+        services.AddScoped<IItemDefinitionRepository, ItemDefinitionRepository>();
+        services.AddScoped<ICurrencyRepository, CurrencyRepository>();
+        
         services.AddOptions<JwtOptions>()
             .Bind(config.GetSection(JwtOptions.SectionName))
             .Validate(o => o.IsValid(),
